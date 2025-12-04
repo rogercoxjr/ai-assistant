@@ -1,15 +1,16 @@
 <!--
   Analytics Page
-  Feature: 006-material-design-themes
-  Task: T010
+  Feature: 006-material-design-themes, 012-draft-response-generation
+  Task: T010, T059
 
-  Page displaying correction history and statistics with enhanced analytics
+  Page displaying correction history, statistics, and draft analytics
 -->
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useAnalyticsStore } from '@/stores/analyticsStore'
 import AnalyticsDashboard from '@/components/AnalyticsDashboard.vue'
+import DraftAnalytics from '@/components/drafts/DraftAnalytics.vue'
 import { logAction } from '@/utils/logger'
 import type { CorrectionPattern } from '@/types/models'
 
@@ -66,17 +67,25 @@ function handleDrillDown(type: string, value: string | number) {
 
 <template>
   <div class="analytics-page">
-    <AnalyticsDashboard
-      :statistics="store.statistics"
-      :correctionTrends="store.correctionTrends"
-      :categoryDistribution="store.categoryDistribution"
-      :isLoading="store.isLoading"
-      :error="store.error"
-      @refresh="handleRefresh"
-      @pattern-click="handlePatternClick"
-      @export="handleExport"
-      @drill-down="handleDrillDown"
-    />
+    <!-- Draft Analytics Section (012-draft-response-generation) -->
+    <section class="analytics-section">
+      <DraftAnalytics />
+    </section>
+
+    <!-- Correction Analytics Section -->
+    <section class="analytics-section">
+      <AnalyticsDashboard
+        :statistics="store.statistics"
+        :correctionTrends="store.correctionTrends"
+        :categoryDistribution="store.categoryDistribution"
+        :isLoading="store.isLoading"
+        :error="store.error"
+        @refresh="handleRefresh"
+        @pattern-click="handlePatternClick"
+        @export="handleExport"
+        @drill-down="handleDrillDown"
+      />
+    </section>
   </div>
 </template>
 
@@ -85,5 +94,13 @@ function handleDrillDown(type: string, value: string | number) {
   width: 100%;
   background-color: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
+}
+
+.analytics-section {
+  margin-bottom: 2rem;
+}
+
+.analytics-section:last-child {
+  margin-bottom: 0;
 }
 </style>
